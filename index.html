@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى عبد الله ❤️</title>
+    <style>
+        /* --- CSS: التنسيق الجمالي --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffeef8, #ffccd5);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #4a4a4a;
+        }
+
+        #hearts-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            animation: float 5s linear infinite;
+            opacity: 0.7;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        .page {
+            display: none;
+            padding: 20px;
+            max-width: 500px;
+            z-index: 10;
+            animation: fadeInZoom 0.8s ease-out;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeInZoom {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .btn-main, .btn-yes, .btn-no, .btn-voice {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-main, .btn-yes { background: #ff4d6d; color: white; }
+        .btn-main:hover, .btn-yes:hover { background: #ff758c; transform: translateY(-3px); }
+
+        .btn-no { background: #888; color: white; position: absolute; }
+
+        .glow-text {
+            text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff758c;
+            color: #ff4d6d;
+            font-size: 2.5rem;
+        }
+
+        .pulse { animation: pulseAnim 1.5s infinite; color: #ff4d6d; }
+        @keyframes pulseAnim {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .vibrate { animation: shake 0.3s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .hidden { display: none !important; }
+
+        .kiss-anim { font-size: 80px; animation: pop 0.5s ease-out; }
+        @keyframes pop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .visualizer {
+            display: inline-block;
+            width: 100px;
+            height: 20px;
+            background: linear-gradient(90deg, #ff4d6d 25%, #ffccd5 50%, #ff4d6d 75%);
+            background-size: 200% 100%;
+            animation: move-wave 1s linear infinite;
+            display: none;
+        }
+        @keyframes move-wave { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    </style>
+</head>
+<body>
+
+    <!-- الملفات الصوتية (تأكد من وجودها بنفس المجلد) -->
+    <audio id="bgMusic" loop src="romantic-music.mp3"></audio>
+    <audio id="heartbeat" loop src="heartbeat.mp3"></audio>
+    <audio id="laugh" src="funny-laugh.mp3"></audio>
+    <audio id="success" src="success-chime.mp3"></audio>
+    <audio id="myMessage" src="voice-message.mp3"></audio>
+
+    <div id="hearts-container"></div>
+
+    <!-- شاشة البداية -->
+    <div id="start-screen" class="page active">
+        <h1 class="glow-text">إلى عبد الله ❤️</h1>
+        <button onclick="startExperience()" class="btn-main">اضغط لفتح الرسالة 💌</button>
+    </div>
+
+    <!-- المحتوى التفاعلي -->
+    <div id="main-content" class="hidden">
+        
+        <!-- صفحة 1 -->
+        <section id="page1" class="page active">
+            <h2>قبل ما تكمل… عندي سؤال صغير 😌<br>هل مازلت تحبني؟ ❤️</h2>
+            <button onclick="playInteraction(); nextPage(2)" class="btn-yes">نعم ❤️</button>
+            <button id="noBtn" class="btn-no">لا 😏</button>
+        </section>
+
+        <!-- صفحة 2 -->
+        <section id="page2" class="page">
+            <h2>أوه… كنت عارفة 😌💖<br>بس هذا ما يمنع إني نكدت عليك شوية… صح؟</h2>
+            <button onclick="nextPage(3)" class="btn-main">كملي…</button>
+        </section>
+
+        <!-- صفحة 3 -->
+        <section id="page3" class="page">
+            <p style="font-size: 1.3rem;">طيب خليني أكون صريحة… أنا فعلًا نكدت عليك 😔 ويمكن زعلتك بدون ما أحس…<br><br><b>(بس بيني وبينك… أنا دلع مو نكد 😏💅)</b></p>
+            <button onclick="nextPage(4)" class="btn-main">طيب وبعدين؟</button>
+        </section>
+
+        <!-- صفحة 4 -->
+        <section id="page4" class="page">
+            <h2 style="color: #666;">بعيد عن المزاح… أنا آسفة من قلبي 💔</h2>
+            <p>مو لأنك زعلت بس… بل لأنك إنسان غالي عليّ وما أحب أكون سبب في تعبك أبدًا…</p>
+            <button onclick="nextPage(5)" class="btn-main">اقرأ أكثر…</button>
+        </section>
+
+        <!-- صفحة 5 -->
+        <section id="page5" class="page">
+            <h2 class="pulse">أنت مو شخص عادي في حياتي… ❤️</h2>
+            <p>أنت راحتي، وضحكتي، وهدوئي.. ولما تزعل… أنا أتعب أكثر منك… حتى لو ما بينت…</p>
+            <button onclick="nextPage(6)" class="btn-main">سر صغير…</button>
+        </section>
+
+        <!-- صفحة 6 -->
+        <section id="page6" class="page">
+            <h2>أنا أحيانًا أنكد… عشان أبي اهتمامك كله لي 😏💖</h2>
+            <p>يعني باختصار: أنا غيورة عليك شوي… كثير… مرة 😂</p>
+            <button onclick="nextPage(7)" class="btn-main">آخر شيء…</button>
+        </section>
+
+        <!-- صفحة 7 -->
+        <section id="page7" class="page">
+            <p style="font-size: 1.2rem; line-height: 1.6;">اسمعني زين… أنا ما أبي أخسرك أبدًا… لا بسبب نكد، ولا زعل. إذا زعلتك… سامحني وإذا تعبتك… حضني (حتى لو من بعيد 🥺)<br><br><b>أنا أحبك… بطريقة ما تتخيلها ❤️</b></p>
+            <button onclick="nextPage(8)" class="btn-main">كمل…</button>
+        </section>
+
+        <!-- صفحة 8: القرار -->
+        <section id="page8" class="page">
+            <h2>هل تسامحني؟ 🥺💖</h2>
+            <button onclick="forgive()" class="btn-yes">نعم ❤️</button>
+            <button id="noBtn2" class="btn-no">لا 😏</button>
+        </section>
+
+        <!-- الصفحة الأخيرة -->
+        <section id="page9" class="page">
+            <div class="kiss-anim">💋</div>
+            <h2 id="finalMsg">كنت عارفة إن قلبك كبير 😭❤️ أحبك!</h2>
+            <div style="font-size: 3rem;">🌹🌹🌹</div>
+            <button id="playVoice" class="btn-main" onclick="playMyVoice()">🎤 استمع لرسالتي</button>
+            <div id="visualizer" class="visualizer"></div>
+        </section>
+    </div>
+
+    <script>
+        // --- JS: التفاعل والتحكم ---
+
+        function startExperience() {
+            document.getElementById('start-screen').classList.remove('active');
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('main-content').classList.remove('hidden');
+            
+            // تشغيل الأصوات
+            document.getElementById('bgMusic').play();
+            document.getElementById('heartbeat').play();
+            
+            // اهتزاز البداية
+            document.body.classList.add('vibrate');
+            setTimeout(() => document.body.classList.remove('vibrate'), 500);
+
+            createHearts();
+        }
+
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+        }
+
+        function playInteraction() {
+            document.body.classList.add('vibrate');
+            setTimeout(() => document.body.classList.remove('vibrate'), 300);
+        }
+
+        // هروب زر الرفض
+        const moveNo = (btn) => {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            document.getElementById('laugh').play();
+        };
+
+        document.getElementById('noBtn').addEventListener('mouseover', function() { moveNo(this); });
+        document.getElementById('noBtn2').addEventListener('mouseover', function() { moveNo(this); });
+
+        // إنشاء القلوب
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.getElementById('hearts-container').appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 400);
+        }
+
+        function forgive() {
+            document.getElementById('success').play();
+            nextPage(9);
+        }
+
+        function playMyVoice() {
+            const v = document.getElementById('myMessage');
+            const vis = document.getElementById('visualizer');
+            v.play();
+            vis.style.display = 'block';
+            v.onended = () => vis.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
